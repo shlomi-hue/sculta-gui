@@ -6,6 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
+    "launch": "node launch.js",
+    "doctor": "node launch.js --check",
     "dev": "node --watch server.js",
     "start": "node server.js",
     "test": "node --test"

@@ -5,6 +5,16 @@ Inspect a part in Three.js, edit numeric parameters or Sculta-Pipe source,
 and export STL or 3MF. A local Node.js server runs the native CLI. The
 browser and your editor or coding agent share the same file on disk.
 
+## Start with Codex or Claude Code
+
+Open this folder in a local coding agent with terminal access and ask:
+
+> Check the setup, ask me before any downloads, run the tests and open Sculta GUI.
+> Tell me the dimensions of the current part without changing it.
+
+The agent and GUI share a saved file. Apply any browser edits before asking
+the agent to make a change. The agent cannot see an unsaved draft on disk.
+
 ## Local setup
 
 1. Use Node.js 24 and run `npm ci` from the repository root.
@@ -12,8 +22,11 @@ browser and your editor or coding agent share the same file on disk.
    Check the archive against the corresponding release checksum, then extract
    the executable to `.tools/sculta` under the repository root. On macOS
    or Linux, use `chmod +x .tools/sculta` if needed. Tested on Apple Silicon.
-3. Run `npm test`, then `npm start`. Open http://127.0.0.1:4173 in a WebGL2
-   browser. For development, `npm run dev` restarts Node on server changes.
+3. Run `npm run doctor`, then `npm test` and `npm run launch`. The launcher
+   starts or reuses this checkout's server and opens http://127.0.0.1:4173.
+   Keep the original terminal running. Press Ctrl+C there to stop it.
+   Use `npm run launch -- --no-open` to open the URL yourself in a WebGL2
+   browser. The launcher never installs software. For development, `npm run dev` restarts Node on server changes.
    Refresh the browser after client changes.
 
 Use only trusted models on your own machine. The server writes to

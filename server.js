@@ -32,7 +32,7 @@ function refresh(draft) {
   }
   return state
 }
-createServer(async(req,res)=>{
+export const server=createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store')
   function send(code,data,type='text/plain') {
     res.writeHead(code,{'Content-Type':type})
@@ -51,6 +51,7 @@ createServer(async(req,res)=>{
       return send(200,JSON.stringify(refresh(JSON.parse(body))),'application/json')
     }
     if(req.method!=='GET') return send(405,'Method not allowed')
+    if(pathname==='/health') return send(200,'sculta-gui:'+hash(process.cwd()))
     if(pathname==='/state') {
       const current=refresh()
       if(current.id===searchParams.get('id')) return send(204,'')
