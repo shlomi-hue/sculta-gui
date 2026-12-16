@@ -1,0 +1,30 @@
+.tools/
+node_modules/
+.build/
+.DS_Store
+*.log
+
+# Generated output and local model exports
+prints/
+dist/
+build/
+coverage/
+.cache/
+*.stl
+*.3mf
+*.glb
+*.step
+*.tmp
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+.ssh/
+.vscode/
+.idea/

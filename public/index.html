@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sculta · Part studio</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three.module.js"}}</script>
+<header><svg width="32" height="32" viewBox="0 0 32 32" fill="#ed602f"><path d="M1 9 16 1l15 8-15 8zm0 5 4-2 11 6 11-6 4 2-15 9zm0 6 4-2 11 6 11-6 4 2-15 9z"/></svg><strong>Sculta</strong><span class="path">/　 plate.sculta</span><span id="status">Connecting…</span><a id="stl">STL ↓</a><a id="mf">Export 3MF ↓</a></header>
+<main>
+<section id="viewport">
+<nav id="views"><button class="selected">Iso</button><button>Top</button><button>Front</button><button>Right</button><button id="wire">Wireframe</button></nav>
+<div id="stats"></div><small>Drag to orbit　·　Right-drag to pan　·　Scroll to zoom</small>
+</section>
+<aside>
+<nav><button class="selected" id="params">Parameters</button><button id="code">Source</button></nav>
+<div id="fields"></div>
+<textarea id="source" hidden spellcheck="false" aria-label="Sculta source"></textarea>
+<pre id="error" hidden></pre>
+<div class="actions"><button id="reset">Reload</button><button id="save" disabled>Apply &amp; rebuild</button></div>
+</aside>
+<footer><div class="heading">Build activity <span>LOCAL · SCULTA CLI</span></div><div id="log"></div></footer>
+</main>
+<script type="module" src="/app.js"></script></html>

@@ -1,0 +1,18 @@
+units("mm")
+
+width = 80
+depth = 48
+thickness = 8
+corner_radius = 7
+bore = 24
+bolt_diameter = 5.5
+inset_mm = 9
+
+x_offset = width/2 - inset_mm
+y_offset = depth/2 - inset_mm
+plate = box(width, depth, thickness)
+  | bevel(vertical, corner_radius, segs=8)
+  | bevel(top_rim, 1)
+  | cut(cyl(bore/2, thickness+2, segs=96))
+  | cut(cyl(bolt_diameter/2, thickness+2, segs=48),
+        at=[(-x_offset,-y_offset,0), (x_offset,-y_offset,0), (-x_offset,y_offset,0), (x_offset,y_offset,0)])
